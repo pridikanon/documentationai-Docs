@@ -1,0 +1,146 @@
+---
+title: Delphic Changelog
+description: Stay updated with the latest releases, new features, and improvements in Delphic.
+---
+
+## Recent Releases
+
+<Callout kind="info">
+  Check this changelog regularly for the latest updates. You can subscribe to notifications via our dashboard at `https://dashboard.example.com/notifications`.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, enabling multiple users to edit pages simultaneously.
+- Introduced version history with diff views, so you can track changes and revert if needed.
+- New export options including PDF and Markdown formats for easy sharing.
+
+## Improvements
+
+- Enhanced search functionality with fuzzy matching and full-text indexing for faster results.
+
+## Bug Fixes
+
+- Fixed rendering issues with nested lists and tables in preview mode.
+- Resolved authentication token refresh problems during long editing sessions.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Integrated image optimization and lazy loading for better performance on documentation pages.
+- Added custom themes support, allowing you to apply your brand colors like `#3B82F6`.
+
+## Improvements
+
+- Optimized page load times by 40% through improved asset bundling.
+- Better mobile responsiveness for all components including tables and code blocks.
+
+## Bug Fixes
+
+- Corrected syntax highlighting for Python and Go code blocks.
+- Fixed drag-and-drop reordering in the page navigation sidebar.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core documentation editor with rich text, Markdown, and MDX support.
+- Page organization with folders, tags, and search.
+- User permissions and role-based access control.
+
+## Breaking Changes
+
+- Updated configuration format from JSON to YAML for better readability.
+
+</Update>
+
+## Upgrading Delphic
+
+Follow these steps to upgrade to the latest version safely.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Create a full backup of your documentation space.
+
+````bash
+delphic backup --space-id YOUR_SPACE_ID --output ./backup-$(date +%Y%m%d).tar.gz
+````
+
+  </Step>
+  <Step title="Update Configuration" icon="settings">
+
+    Migrate your config if upgrading from v1.0.0.
+
+<CodeGroup tabs="YAML,JSON">
+````yaml
+# New YAML format (v1.1.0+)
+spaces:
+  default:
+    theme: blue  # Uses #3B82F6
+````
+````json
+// Old JSON format (pre-v1.1.0)
+{
+  "spaces": {
+    "default": {
+      "theme": "blue"
+    }
+  }
+}
+````
+</CodeGroup>
+
+  </Step>
+  <Step title="Run Upgrade" icon="upload">
+
+    Execute the upgrade command.
+
+````bash
+delphic upgrade --version 1.2.0 --space-id YOUR_SPACE_ID
+````
+
+  </Step>
+  <Step title="Verify" icon="check-circle">
+
+    Test key features like editing and search.
+
+  </Step>
+</Steps>
+
+<Expandable title="Detailed Migration Notes for Breaking Changes" default-open="false">
+
+If you encounter issues with the YAML config migration, use the converter tool:
+
+````bash
+delphic config convert --from json --to yaml input.json > config.yaml
+````
+
+Review permissions after upgrade, as role names have changed from `admin` to `owner`.
+
+</Expandable>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get started with your first documentation space.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your Delphic instance properly.
+  </Card>
+  <Card title="Customization" icon="palette" href="/configuration">
+    Apply your brand and advanced settings.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  For custom integrations, check our API at `https://api.example.com/docs`.
+</Callout>

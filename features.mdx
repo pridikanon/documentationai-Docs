@@ -1,0 +1,133 @@
+---
+title: Delphic Features Overview
+description: Learn about the essential tools in Delphic for creating, organizing, and collaborating on project documentation.
+---
+
+## Overview
+
+Delphic provides a comprehensive set of tools to streamline your documentation workflow. You can create rich documents, organize them efficiently, collaborate with teams, and find content quickly. This guide covers the core features that make Delphic your go-to documentation platform.
+
+<Callout kind="info">
+  Explore these features to build a centralized knowledge base for your projects.
+</Callout>
+
+## Key Features
+
+<Columns cols={2}>
+  <Card title="Document Creation" icon="edit-3" href="#document-creation">
+    Create and edit markdown documents with live previews and version history.
+  </Card>
+  <Card title="Organization" icon="folder" href="#organization">
+    Use folders and tags to structure your docs hierarchically.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share docs securely and collaborate in real-time.
+  </Card>
+  <Card title="Search & Filter" icon="search" href="#search">
+    Quickly locate content with advanced search tools.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Start new documents from templates or scratch. Delphic supports MDX, markdown, and rich text editing with syntax highlighting.
+
+<Steps>
+  <Step title="Create New Document" icon="plus">
+    Navigate to your workspace and click `New Document`.
+
+    ```bash
+    curl -X POST https://api.example.com/v1/documents \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"title": "My Guide", "content": "# Hello World"}'
+    ```
+  </Step>
+  <Step title="Edit with Preview" icon="eye">
+    Use the split-view editor to write and preview simultaneously.
+  </Step>
+  <Step title="Save and Publish" icon="upload">
+    Auto-save enabled; publish to make live.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const delphic = require('delphic-sdk');
+  const doc = await delphic.documents.create({
+    title: 'API Guide',
+    content: '# Delphic API\n\nStart here.'
+  });
+  console.log(doc.id);
+  ```
+  ```python
+  import delphic
+  client = delphic.Client(api_key='YOUR_API_KEY')
+  doc = client.documents.create(
+      title='API Guide',
+      content='# Delphic API\n\nStart here.'
+  )
+  print(doc.id)
+  ```
+</CodeGroup>
+
+## Organization with Folders and Tags
+
+Keep your docs tidy using folders for hierarchy and tags for cross-referencing.
+
+<Tabs>
+  <Tab title="Folders" icon="folder">
+    Create nested folders to mirror your project structure.
+
+    | Action | Endpoint |
+    |--------|----------|
+    | Create Folder | `POST /v1/folders` |
+    | Move Document | `PATCH /v1/documents/{id}` |
+  </Tab>
+  <Tab title="Tags" icon="tag">
+    Assign multiple tags for flexible categorization.
+
+    <ParamField path="tags" param-type="array" required="false">
+      Array of strings like `["api", "guide", "v1"]`.
+    </ParamField>
+  </Tab>
+</Tabs>
+
+## Collaboration and Sharing Options
+
+Invite team members and generate shareable links with granular permissions.
+
+<Expandable title="Permission Levels" default-open="true">
+  - **View**: Read-only access
+  - **Edit**: Modify content
+  - **Admin**: Manage permissions and folders
+</Expandable>
+
+<Callout kind="tip">
+  Use public links for external sharing without accounts.
+</Callout>
+
+## Search and Filtering Capabilities
+
+Delphic's search indexes all content for instant results. Filter by tags, folders, or date.
+
+```mermaid
+graph TD
+    A[User Query] --> B[Full-Text Search]
+    B --> C[Tag Filter]
+    C --> D[Folder Filter]
+    D --> E[Results]
+```
+
+You can combine filters for precise discovery, making large doc sets manageable.
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Get started in minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API access.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    See recent updates.
+  </Card>
+</Columns>

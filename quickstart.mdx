@@ -1,0 +1,126 @@
+---
+title: Getting Started with Delphic
+description: Quickly set up your Delphic account and create your first documentation space to begin managing projects.
+---
+
+<Callout kind="info" title="Prerequisites">
+Before starting, ensure you have:
+- A modern web browser (Chrome, Firefox, Safari, or Edge)
+- An email address for account verification
+- Optional: A team name or project identifier ready
+</Callout>
+
+## Register Your Account
+
+Sign up for Delphic in under 2 minutes. Follow these steps to create your account.
+
+<Steps>
+  <Step title="Visit Delphic" icon="globe">
+    Navigate to [https://delphic.com](https://delphic.com) and click **Sign Up** in the top right corner.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email, create a password, and select your role (Admin or Member).
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification link from Delphic and click it to activate your account.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Answer a few quick questions about your project needs to customize your dashboard.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Save your login details securely. Enable two-factor authentication in your account settings for added security.
+</Callout>
+
+## Create Your First Documentation Space
+
+Once logged in, set up a space to organize your project docs.
+
+<Steps>
+  <Step title="Access Dashboard" icon="layout">
+    From the dashboard, click **New Space** or use the `+` button in the sidebar.
+  </Step>
+  <Step title="Name Your Space" icon="edit-3">
+    Enter a name like `Project Alpha Docs` and select a color (e.g., brand color `#3B82F6`).
+  </Step>
+  <Step title="Set Permissions" icon="shield">
+    Choose visibility: Private, Team, or Public. Invite members via email if needed.
+  </Step>
+  <Step title="Launch Space" icon="rocket">
+    Click **Create** to open your new documentation space.
+  </Step>
+</Steps>
+
+## Add Initial Documents
+
+Populate your space with essential documents.
+
+<Tabs>
+  <Tab title="Markdown Page" icon="file-text">
+    Click **New Page** > **Markdown**. Use this template:
+
+    ````markdown
+    # Welcome to Project Alpha
+
+    ## Overview
+
+    This space manages all project documentation.
+
+    ## Quick Links
+
+    - [API Reference](/api)
+    - [Changelog](/changelog)
+    ````
+
+  </Tab>
+  <Tab title="Folder" icon="folder">
+    Select **New Folder** to group related docs, e.g., `API` or `Guides`.
+  </Tab>
+  <Tab title="Import" icon="upload">
+    Drag and drop Markdown files or connect GitHub for automatic sync.
+  </Tab>
+</Tabs>
+
+## Basic Interface Tour
+
+Familiarize yourself with the key areas:
+
+<Columns cols={2}>
+  <Card title="Sidebar Navigation" icon="menu" horizontal>
+    Access spaces, search docs, and manage settings.
+  </Card>
+  <Card title="Editor Toolbar" icon="edit" horizontal>
+    Format text, add components, and preview changes in real-time.
+  </Card>
+  <Card title="Preview Pane" icon="eye" horizontal>
+    See live rendering of your docs as you edit.
+  </Card>
+  <Card title="Publish Button" icon="globe" horizontal>
+    Deploy changes with one click to a public URL.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<CodeGroup tabs="CLI,API">
+  ````bash
+  # Install Delphic CLI (optional)
+  npm install -g @delphic/cli
+  delphic login
+  delphic space create "My Space"
+  ````
+
+  ````javascript
+  // API example to list spaces
+  const response = await fetch('https://api.delphic.com/v1/spaces', {
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY'
+    }
+  });
+  const spaces = await response.json();
+  console.log(spaces);
+  ````
+</CodeGroup>
+
+Explore advanced features like custom domains and integrations. Check the [Introduction](/introduction), [Authentication](/authentication), and [Changelog](/changelog) for more.
